@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="creditCard" class="in.ashokit.CreditCardPayment"/>
+    <bean id="debitCard" class="in.ashokit.DebitCardPayment"/>
+    <bean id="upi" class="in.ashokit.UpiPayment"/>
+    
+    <!--Setter Injection-->
+
+     <!-- <bean id="billCollector" class="in.ashokit.BillCollector">
+        <property name="iPayment" ref="upi"/>
+        
+    </bean>  -->
+    
+    <!-- Constructor Injection  -->
+      <bean id="billCollector" class="in.ashokit.BillCollector">
+         <constructor-arg ref="upi"/>
+        
+    </bean> 
+    <!--Multiple 'property'  -->
+   <!--  <bean id="billCollector" class="in.ashokit.BillCollector">
+    <property name="iPayments">
+        <list>
+            <ref bean="creditCard"/>
+            <ref bean="debitCard"/>
+            <ref bean="upi"/>
+        </list>
+    </property>
+</bean> -->
+
+</beans>
